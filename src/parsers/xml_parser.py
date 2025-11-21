@@ -1,5 +1,6 @@
 # src/parsers/xml_parser.py
 import os
+from db.connection import numero_cpa_exists
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from typing import List, Dict, Any, Optional
@@ -69,6 +70,12 @@ def parse_xml_file(file_path: str) -> List[Dict[str, Any]]:
 
         # For now we assume data_evento_emc = <Data> of the declaration.
         data_evento_emc = None # _parse_iso_date(data_str)
+
+
+        # Check for duplicate NumeroCPA before adding
+        if numero_cpa and numero_cpa_exists(numero_cpa):
+            print(f"NumeroCPA '{numero_cpa}' already exists in the database. Duplicate value not inserted.")
+            continue
 
         doc: Dict[str, Any] = {
             "data": data_str,

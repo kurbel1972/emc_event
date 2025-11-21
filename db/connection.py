@@ -48,3 +48,12 @@ def init_collection() -> None:
     collection.create_index([("numero_cpa", ASCENDING)], name="idx_numero_cpa")
     collection.create_index([("data_evento_emc", ASCENDING)], name="idx_data_evento_emc")
     collection.create_index([("expedidor_nif", ASCENDING)], name="idx_expedidor_nif")
+
+
+def numero_cpa_exists(numero_cpa: str) -> bool:
+    """
+    Check if a NumeroCPA value already exists in the MongoDB collection.
+    Returns True if exists, False otherwise.
+    """
+    collection = get_collection()
+    return collection.count_documents({"numero_cpa": numero_cpa}, limit=1) > 0
