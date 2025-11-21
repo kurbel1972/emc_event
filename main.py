@@ -4,6 +4,7 @@ import logging
 from dotenv import load_dotenv
 
 from db.connection import init_collection
+from src.pending.pending import process_pending_records
 from src.config.settings import get_directories_config, get_app_user
 from src.processors.file_processor import process_directories
 
@@ -29,6 +30,8 @@ def main() -> None:
     # Process XML files and insert into MongoDB
     process_directories(directories, default_user=app_user)
 
+    # Second phase: process pending records
+    process_pending_records()
 
 if __name__ == "__main__":
     main()
